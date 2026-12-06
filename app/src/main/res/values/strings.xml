@@ -1,4 +1,130 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Context Priority</string>
+    <string name="tagline">Foco no que importa em cada contexto</string>
+
+    <string name="login_title">Bem-vindo de volta</string>
+    <string name="login_subtitle">Entre para ver o painel das suas pendências.</string>
+    <string name="register_title">Crie sua conta</string>
+    <string name="register_subtitle">Defina seus limites e organize o dia por contexto.</string>
+    <string name="field_name">Nome</string>
+    <string name="field_email">E-mail</string>
+    <string name="field_password">Senha</string>
+    <string name="field_confirmation">Confirme a senha</string>
+    <string name="action_sign_in">Entrar</string>
+    <string name="action_sign_up">Criar conta</string>
+    <string name="no_account">Ainda não tem conta?</string>
+    <string name="has_account">Já tem conta?</string>
+    <string name="show_password">Mostrar senha</string>
+    <string name="hide_password">Ocultar senha</string>
+    <string name="error_name_empty">Informe seu nome.</string>
+    <string name="error_email_invalid">Informe um e-mail válido.</string>
+    <string name="error_password_short">A senha precisa de pelo menos %1$d caracteres.</string>
+    <string name="error_password_mismatch">As senhas não conferem.</string>
+    <string name="failure_invalid_credentials">E-mail ou senha incorretos.</string>
+    <string name="failure_email_in_use">Já existe uma conta com este e-mail.</string>
+    <string name="failure_weak_password">Escolha uma senha mais forte.</string>
+    <string name="failure_too_many_requests">Muitas tentativas. Aguarde um pouco e tente de novo.</string>
+    <string name="failure_network">Sem conexão com a internet.</string>
+    <string name="failure_not_configured">O Firebase ainda não foi configurado neste aplicativo. Adicione o arquivo google-services.json para habilitar o login.</string>
+    <string name="failure_unknown">Não foi possível concluir agora. Tente de novo.</string>
+
+    <string name="context_study_work">Estudos e trabalho</string>
+    <string name="context_home_personal">Casa e pessoal</string>
+    <string name="context_urgent">Urgências</string>
+    <string name="priority_high">Alta</string>
+    <string name="priority_medium">Média</string>
+    <string name="priority_low">Baixa</string>
+    <string name="stage_pending">Pendente</string>
+    <string name="stage_in_progress">Em andamento</string>
+    <string name="stage_done">Concluída</string>
+
+    <string name="nav_dashboard">Painel</string>
+    <string name="nav_tasks">Pendências</string>
+    <string name="nav_capacity">Capacidade</string>
+    <string name="new_task">Nova pendência</string>
+
+    <string name="greeting">Olá, %1$s</string>
+    <string name="summary_open">Abertas</string>
+    <string name="summary_done_week">Concluídas na semana</string>
+    <string name="summary_resolution">Resolvidas</string>
+    <string name="percent">%1$d%%</string>
+    <string name="section_contexts">Contextos</string>
+    <string name="section_attention">Pedem atenção</string>
+    <string name="capacity_usage">%1$d de %2$d vagas em uso</string>
+    <string name="capacity_full">No limite</string>
+    <string name="progress_done">%1$d%% concluído</string>
+    <string name="all_on_track">Tudo em dia</string>
+    <plurals name="overdue_count">
+        <item quantity="one">%d atrasada</item>
+        <item quantity="other">%d atrasadas</item>
+    </plurals>
+    <plurals name="due_soon_count">
+        <item quantity="one">%d vence logo</item>
+        <item quantity="other">%d vencem logo</item>
+    </plurals>
+    <string name="attention_empty">Nenhuma pendência atrasada ou vencendo nas próximas 24 horas.</string>
+
+    <string name="tasks_title">Pendências</string>
+    <string name="filter_status">Status</string>
+    <string name="filter_priority">Prioridade</string>
+    <string name="tasks_empty">Nenhuma pendência por aqui. Toque em mais para registrar a primeira.</string>
+    <string name="tasks_empty_filtered">Nenhuma pendência com esses filtros.</string>
+    <string name="blocked_message">%1$s está no limite. Conclua uma pendência desse contexto antes de reabrir outra.</string>
+    <string name="action_ok">Entendi</string>
+    <string name="advance_status">Avançar status</string>
+
+    <string name="due_in">Vence em %1$s</string>
+    <string name="late_by">Atrasada há %1$s</string>
+    <string name="done_on">Concluída em %1$s</string>
+    <plurals name="minutes">
+        <item quantity="one">%d min</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="hours">
+        <item quantity="one">%d h</item>
+        <item quantity="other">%d h</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">%d dia</item>
+        <item quantity="other">%d dias</item>
+    </plurals>
+
+    <string name="editor_new">Nova pendência</string>
+    <string name="editor_edit">Editar pendência</string>
+    <string name="field_title">Título</string>
+    <string name="title_hint">Ex.: Entregar o relatório de física</string>
+    <string name="title_counter">%1$d/%2$d</string>
+    <string name="section_context">Contexto</string>
+    <string name="section_priority">Prioridade</string>
+    <string name="section_deadline">Prazo</string>
+    <string name="section_status">Status</string>
+    <string name="pick_date">Data</string>
+    <string name="pick_time">Horário</string>
+    <string name="slots_in_use">%1$d de %2$d vagas</string>
+    <string name="error_title_empty">Dê um título à pendência.</string>
+    <string name="error_title_too_long">Use no máximo %1$d caracteres.</string>
+    <string name="error_context_missing">Escolha um contexto.</string>
+    <string name="error_deadline_missing">Escolha o prazo.</string>
+    <string name="error_deadline_past">O prazo precisa estar no futuro.</string>
+    <string name="error_context_full">Este contexto está no limite de pendências ativas. Conclua uma ou aumente o limite em Capacidade.</string>
+    <string name="action_save">Salvar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_confirm">Confirmar</string>
+    <string name="action_close">Fechar</string>
+    <string name="action_delete">Apagar</string>
+    <string name="delete_confirm_title">Apagar pendência?</string>
+    <string name="delete_confirm_text">Essa ação não pode ser desfeita.</string>
+
+    <string name="capacity_title">Capacidade</string>
+    <string name="capacity_subtitle">Quantas pendências podem ficar abertas ao mesmo tempo em cada contexto. Ao chegar no limite, conclua uma antes de abrir outra.</string>
+    <plurals name="active_now">
+        <item quantity="one">%d ativa agora</item>
+        <item quantity="other">%d ativas agora</item>
+    </plurals>
+    <string name="over_limit">Acima do limite. Novas pendências ficam bloqueadas até sobrar vaga.</string>
+    <string name="increase_limit">Aumentar limite</string>
+    <string name="decrease_limit">Diminuir limite</string>
+    <string name="section_account">Conta</string>
+    <string name="action_sign_out">Sair</string>
 </resources>

@@ -4,12 +4,13 @@ import java.time.Duration
 import java.time.LocalDateTime
 
 /**
- * Alerta de prazo de uma pendência, do verde ao vermelho.
+ * Alerta de prazo de uma pendência, declarado do mais grave ao concluído. A ordem de
+ * declaração é a ordem de exibição das listas.
  */
 enum class Urgency {
-    ON_TRACK,
-    DUE_SOON,
     OVERDUE,
+    DUE_SOON,
+    ON_TRACK,
     DONE
 }
 

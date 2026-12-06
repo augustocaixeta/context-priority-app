@@ -132,6 +132,12 @@ data class Task(
         get() = status !is Status.Done
 
     /**
+     * Momento da conclusão, ou null quando a pendência está aberta.
+     */
+    val completedAt: LocalDateTime?
+        get() = (status as? Status.Done)?.at
+
+    /**
      * Leva a pendência para outra etapa.
      *
      * @param stage etapa de destino.

@@ -26,7 +26,18 @@ enum class Priority {
 enum class Stage {
     PENDING,
     IN_PROGRESS,
-    DONE
+    DONE;
+
+    /**
+     * Etapa seguinte no toque rápido da lista. A concluída volta a ser pendente.
+     *
+     * @return a próxima etapa.
+     */
+    fun next(): Stage = when (this) {
+        PENDING -> IN_PROGRESS
+        IN_PROGRESS -> DONE
+        DONE -> PENDING
+    }
 }
 
 /**

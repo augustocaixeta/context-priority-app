@@ -79,4 +79,14 @@ class TaskTest {
         assertEquals(Status.InProgress, statusFor(Stage.IN_PROGRESS, now))
         assertEquals(Status.Done(now), statusFor(Stage.DONE, now))
     }
+
+    /**
+     * O toque rápido avança de pendente para em andamento, depois para concluída, e reabre a concluída.
+     */
+    @Test
+    fun nextStageCyclesThroughTheStages() {
+        assertEquals(Stage.IN_PROGRESS, Stage.PENDING.next())
+        assertEquals(Stage.DONE, Stage.IN_PROGRESS.next())
+        assertEquals(Stage.PENDING, Stage.DONE.next())
+    }
 }

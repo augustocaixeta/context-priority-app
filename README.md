@@ -248,6 +248,12 @@ Os ViewModels dependem da interface `AuthGateway` e não acessam o Firebase dire
 
 As funções são `suspend` e retornam `Result<Account>`. Quando uma chamada falha, a falha vira uma `AuthException` com o enum `AuthFailure`, e a tela exibe a mensagem correspondente do `strings.xml`.
 
+### Usuários cadastrados
+
+As contas criadas pelo cadastro do app aparecem no console do Firebase, em Authentication, com o provedor E-mail/senha.
+
+<img src="docs/firebase-auth.png" alt="Conta criada pelo app no Firebase Authentication" width="700">
+
 ### Redirecionamento após o login
 
 Quando o login ou o cadastro termina com sucesso, o `AuthViewModel` preenche o campo `account` do estado. A tela observa esse valor e navega para a área logada, removendo as telas de acesso da pilha. Com isso, o botão voltar não retorna ao login.

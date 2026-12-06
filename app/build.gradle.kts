@@ -45,6 +45,10 @@ ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
 }
 
+kover {
+    useJacoco()
+}
+
 dependencies {
     implementation(project(":core"))
     implementation(platform(libs.androidx.compose.bom))

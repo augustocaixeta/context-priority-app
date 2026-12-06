@@ -21,6 +21,10 @@ dependencies {
     testImplementation(libs.junit)
 }
 
+kover {
+    useJacoco()
+}
+
 pitest {
     pitestVersion.set(libs.versions.pitestCore.get())
     targetClasses.set(listOf("br.edu.iftm.contextpriority.core.*"))

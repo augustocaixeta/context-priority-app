@@ -264,12 +264,59 @@ Ao abrir o app, se `currentUser` não for nulo, o painel é definido como tela i
 
 ## Testes e qualidade
 
-O desenvolvimento seguiu o método [ub-mode](https://github.com/unclebob/ub-mode): cada regra começou por um teste que falhava, as regras ficaram em funções puras, estados inválidos foram eliminados pelos tipos e cada commit registra o que mudou e como foi verificado.
+> [!NOTE]
+> O Context Priority foi desenvolvido com um novo método de habilidades (skills) para trabalhar com o Cowork, seguindo o [ub-mode](https://github.com/unclebob/ub-mode). Foi um teste de produção que fiz por curiosidade, para ver como esse método se sairia num aplicativo completo, das regras de negócio às telas.
 
-- 52 testes no módulo `core`, cobrindo título, status, capacidade, validação, alertas de prazo, resumo, filtros e credenciais
-- 40 testes no módulo `app`, cobrindo a conversão do Room, a autenticação, os cinco ViewModels e os nomes, cores e datas das telas
-- Nenhuma função do Model e dos ViewModels com pontuação CRAP igual ou acima de 10, calculada sobre a complexidade e a cobertura do Kover
-- Testes de mutação com PIT no módulo `core`, sem mutantes sobreviventes fora do código gerado pelo compilador
+### Método
+
+Cada regra passou pelo mesmo ciclo antes de virar commit:
+
+```
+1. Teste que falha     escrito antes do código e falhando pelo motivo esperado
+2. Menor mudança       só o necessário para o teste passar
+3. Portões             cobertura, pontuação CRAP abaixo de 10 e testes de mutação
+4. Refatoração         estrutura melhorada com os testes garantindo o comportamento
+5. Commit              o que mudou, por que mudou e como foi verificado
+```
+
+As regras de negócio ficam em funções puras no módulo `core`, e os estados inválidos não podem ser escritos: uma pendência concluída sempre tem data de conclusão, e título e limite só existem depois de validados.
+
+### Suítes de teste
+
+```
+core   52 testes
+  TaskTest                  8   título, status e mudança de etapa
+  CapacityTest              7   limites e vagas por contexto
+  DraftTest                11   validação do formulário e regras da edição
+  UrgencyTest               7   alerta de prazo e tempo restante
+  BoardTest                 7   carga dos contextos, resumo global e lista de atenção
+  FilterTest                7   filtros rápidos e ordem da lista
+  CredentialsTest           5   validação de login e cadastro
+
+app    40 testes
+  MappersTest               5   conversão entre o Room e o domínio
+  AuthTest                  5   Firebase sem configuração e tradução dos erros
+  AuthViewModelTest         6   validação e envio do login e do cadastro
+  DashboardViewModelTest    3   painel em tempo real acompanhando o relógio
+  TasksViewModelTest        5   filtros, avanço de etapa e bloqueio por limite
+  EditorViewModelTest       7   cadastro, edição, prazo e exclusão
+  CapacityViewModelTest     3   ajuste dos limites e saída da conta
+  LabelsTest                6   nomes, cores, mensagens e datas das telas
+```
+
+### Portões de qualidade
+
+```
+Portão               Ferramenta              Resultado
+Testes unitários     JUnit                   92 de 92 passando
+Cobertura do core    Kover (motor JaCoCo)    100% das linhas e 97,8% dos desvios
+Complexidade         CRAP sobre o Kover      nenhuma função com CRAP 10 ou mais
+Mutação do core      PIT                     136 mutantes mortos e 0 sobreviventes reais
+```
+
+- A pontuação CRAP considera o Model e os ViewModels. As funções `@Composable` ficam de fora porque o projeto não tem testes de interface.
+- Os 33 mutantes restantes vêm de código gerado pelo compilador do Kotlin: métodos de acesso que nada chama, trechos da biblioteca padrão embutidos e checagens de nulo inseridas automaticamente.
+- Durante o desenvolvimento, os mutantes sobreviventes apontaram dois testes que passavam por coincidência e uma regra de ordenação que não mudava o resultado, que foi removida.
 
 ## Tecnologias
 

@@ -126,6 +126,12 @@ data class Task(
 ) {
 
     /**
+     * Diz se a pendência ainda ocupa vaga no contexto, ou seja, se não foi concluída.
+     */
+    val isOpen: Boolean
+        get() = status !is Status.Done
+
+    /**
      * Leva a pendência para outra etapa.
      *
      * @param stage etapa de destino.

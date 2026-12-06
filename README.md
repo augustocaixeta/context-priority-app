@@ -155,71 +155,63 @@ No Windows, use `gradlew.bat installDebug`.
 | `core` | Regras de negócio em Kotlin puro, sem dependência do Android: pendências, capacidade, validação, alertas de prazo, resumo, filtros e credenciais |
 | `app` | Aplicativo Android: telas em Compose, ViewModels, Room e Firebase Authentication |
 
-### Estrutura de pastas
+### Camadas
 
-```
-core/src/main/kotlin/br/edu/iftm/contextpriority/core/
-├── Task.kt                 Pendência, contexto, prioridade, etapa, status e título validado
-├── Capacity.kt             Limite de cada contexto e regra de vaga
-├── Draft.kt                Validação do formulário de pendência
-├── Urgency.kt              Alerta de prazo e tempo restante
-├── Board.kt                Carga de cada contexto, resumo global e lista de atenção
-├── Filter.kt               Filtros rápidos e ordem da lista
-└── Credentials.kt          Validação de login e cadastro
-
-app/src/main/java/br/edu/iftm/contextpriority/
-├── ContextPriorityApp.kt   Application que guarda as dependências
-├── AppContainer.kt         Cria o banco, a autenticação e o relógio uma única vez
-├── MainActivity.kt         Ponto de entrada, aplica o tema, o idioma e a navegação
-├── data/                   Model
-│   ├── Auth.kt             Autenticação pelo Firebase
-│   ├── Stores.kt           Repositórios de pendências e de limites
-│   ├── Time.kt             Relógio com um pulso a cada 30 segundos
-│   └── local/              Room: entidades, DAOs, banco e conversão para o domínio
-└── ui/                     View e ViewModel
-    ├── BoardFlow.kt        Junta pendências, limites e relógio em um único fluxo
-    ├── auth/               Login e cadastro
-    ├── dashboard/          Painel
-    ├── tasks/              Lista de pendências
-    ├── editor/             Cadastro e edição de pendência
-    ├── capacity/           Capacidade e saída da conta
-    ├── components/         Componentes, nomes, cores e datas compartilhados
-    ├── navigation/         Rotas tipadas com @Serializable e barra de abas
-    └── theme/              Cores, tipografia e formas
-```
-
-Os textos da interface ficam em `res/values/strings.xml`, e o código usa apenas `stringResource`.
-
-### Responsabilidades
-
-| Camada | Responsabilidade | Arquivos |
+| Camada | Onde fica | Classes |
 |---|---|---|
-| Model | Representa os dados e as regras de negócio. As regras ficam no módulo `core` em funções puras. Os repositórios são o único ponto de acesso ao Room e ao Firebase. | `core/`, `data/` |
-| ViewModel | Mantém o estado da tela em um `StateFlow`, aplica as regras do `core` e chama os repositórios dentro do `viewModelScope`. | `*ViewModel.kt` |
-| View | Funções `@Composable` que exibem o estado com `collectAsStateWithLifecycle()` e repassam os eventos do usuário ao ViewModel. Não contêm regra de negócio. | `*Screen.kt` |
+| Model | `core` | `Task`, `Workload`, `Capacities`, `TaskDraft`, `Urgency`, `Summary`, `TaskFilter` |
+| Model | `app/data` | `TaskStore` e `CapacityStore` sobre o Room, `AuthGateway` sobre o Firebase e o relógio `TimeSource` |
+| ViewModel | `app/ui` | `AuthViewModel`, `DashboardViewModel`, `TasksViewModel`, `EditorViewModel`, `CapacityViewModel` |
+| View | `app/ui` | `SignInScreen`, `SignUpScreen`, `DashboardScreen`, `TasksScreen`, `EditorScreen`, `CapacityScreen` |
 
-O Model devolve apenas tipos do domínio, e a conversão para textos, cores e datas acontece em `ui/components`.
+Cada tela tem o próprio pacote em `app/ui`, com a tela e o ViewModel lado a lado: `auth`, `dashboard`, `tasks`, `editor` e `capacity`. O que as telas compartilham fica em `ui/components` (cartões, opções, linhas de pendência, nomes, cores e datas), `ui/theme` e `ui/navigation`.
 
-As dependências são criadas uma única vez no `AppContainer`, sem biblioteca de injeção de dependência. Os ViewModels recebem os repositórios pelo construtor, o que permite testá-los com versões em memória.
+A View não toma decisões. Ela recebe o estado com `collectAsStateWithLifecycle()` e repassa os eventos ao ViewModel, que aplica as regras do `core` e chama os repositórios dentro do `viewModelScope`. O Model devolve apenas tipos do domínio, e a conversão para textos, cores e datas acontece em `ui/components`, com os textos em `res/values/strings.xml`.
+
+As dependências são criadas uma única vez no `AppContainer`, sem biblioteca de injeção de dependência. Os ViewModels recebem os repositórios e o relógio pelo construtor, o que permite testá-los com versões em memória.
 
 ### Fluxo de estado
 
-O fluxo de dados é unidirecional:
+As telas da área logada partem do mesmo fluxo, `boardOf`, que combina as pendências e os limites lidos do Room com um relógio que pulsa a cada 30 segundos. Uma alteração no banco ou a simples passagem do tempo gera um novo quadro, e cada ViewModel transforma esse quadro no estado da sua tela.
 
+O diagrama mostra o toque no status de uma pendência na lista:
+
+```mermaid
+sequenceDiagram
+    actor U as Usuário
+    participant S as TasksScreen
+    participant VM as TasksViewModel
+    participant W as Workload
+    participant R as TaskStore
+    participant DB as Room
+    U->>S: toca no status
+    S->>VM: advance(task)
+    VM->>W: canMove(task, próxima etapa)
+    alt contexto no limite
+        VM-->>S: estado com o aviso de limite
+    else há vaga
+        VM->>R: save(task na próxima etapa)
+        R->>DB: upsert
+        DB-->>VM: Flow com a lista atualizada
+        VM-->>S: novo TasksUiState
+    end
 ```
-  View  ──── evento ────▶  ViewModel  ──── chamada suspend ────▶  Repository  ────▶  Room
-   ▲                          │                                       │
-   └──── novo estado ─────────┘◀──────── Flow com os dados ───────────┘
+
+O estado da lista é montado assim no `TasksViewModel`:
+
+```kotlin
+val state: StateFlow<TasksUiState> = combine(board.filterNotNull(), filter, blocked) { current, chosen, refused ->
+    TasksUiState(
+        filter = chosen,
+        items = current.workload.tasks.filter(chosen::accepts).ordered(),
+        now = current.now,
+        blocked = refused,
+        loading = false
+    )
+}.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), TasksUiState())
 ```
 
-Exemplo ao tocar no status de uma pendência na lista:
-
-1. O usuário toca em "Pendente" numa linha da `TasksScreen`.
-2. A tela chama `viewModel.advance(task)`.
-3. O `TasksViewModel` pergunta ao `Workload` se a próxima etapa cabe no limite do contexto. Se não couber, publica o contexto cheio no estado e a tela mostra o aviso.
-4. Se couber, o ViewModel grava a pendência na nova etapa pelo `TaskStore`, que salva no Room.
-5. O Room emite a lista atualizada. O `boardOf` junta pendências, limites e relógio, e o ViewModel publica o novo `TasksUiState`.
-6. A lista, o painel e a capacidade são recompostos com os valores novos.
+Como o painel e a tela de capacidade observam o mesmo fluxo, eles mudam junto com a lista sem nenhuma chamada extra.
 
 ### Persistência
 

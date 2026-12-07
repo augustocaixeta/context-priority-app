@@ -6,6 +6,21 @@ O projeto segue a arquitetura MVVM com StateFlow, usa o Firebase Authentication 
 
 Aluno: Augusto Alex Caixeta Silva
 
+## Protótipo no Figma
+
+Link público: https://www.figma.com/design/GRsQzHnfdKUXTBSJsnTCLU/Untitled?node-id=0-1&t=PYF4rkp3xySrB3sA-1
+
+O protótipo contém:
+
+- Capa com a identificação do projeto
+- Guia de estilo com a paleta de cores, a tipografia, os componentes, as formas e os ícones
+- Login e cadastro
+- Painel com o resumo, os contextos e as pendências que pedem atenção
+- Lista de pendências com os filtros
+- Nova pendência
+- Aviso de contexto no limite
+- Capacidade e saída da conta
+
 ## Telas e funcionalidades
 
 ### Login
